@@ -1,4 +1,71 @@
-# buzzline-03-case
+# NW Missouri State University CSIS 44671 Module 3
+
+Date: 2025-09-10
+Author: Aaron Gillespie
+GitHub: https://github.com/aarongilly
+
+## About 
+
+This assignment introduces streaming data beyond simple text. We will utilize JSON and CSV to simulate streaming Semi-structured & structured (respective) datasets. 
+
+This codebase includes the original reference code and my own kafka producers & consumers (the ones ending with `gillespie.py`). 
+
+## My JSON Producer & Consumer
+
+My JSON Producer & Consumer utilize a dataset from the **development test data** I used when building the 10th iteration of my Personal Data Warehouse (later renamed to the less pretentious but still pretty lame "[Data Journal](https://aarongilly.com/Pages/Data-Journal)"). The idea here was to simulate using kafka to stream events logged into the Data Warehouse, and from there you'd be able to generate realtime analytics without doing batch reloads (or things like that). 
+
+The JSON structure itself is essentially flat, the entries themselves could have easily been represented in CSV - but in reality I pulled a list out of what was previously a larger JSON file that contained both *entries* and *definitions* that outlined what the entries meant. The original file didn't really make sense in a streaming paradigm, so I pulled out the time-bound portion. 
+
+### Running the Code
+
+1. In a terminal, start kafka:
+```bash
+chmod +x scripts/prepare_kafka.sh
+scripts/prepare_kafka.sh
+cd ~/kafka
+bin/kafka-server-start.sh config/kraft/server.properties
+```
+2. In a 2nd terminal, start the producer
+```bash
+.venv\Scripts\activate
+py -m producers.json_producers_gillespie
+```
+3. In a 3rd terminal, start the consumer
+```bash
+.venv\Scripts\activate
+py -m consumers.json_consumer_gillespie
+```
+
+
+## My CSV Producer & Consumer
+
+My CSV Producer & Consumer utilize a dataset from my actual Apple Health app. I generated the export using a very pragmatically named app called "[Simple Health Export CSV](https://apps.apple.com/us/app/simple-health-export-csv/id1535380115)", which does what it says it does. These data are my actual heart rate readings from roughly the past 24 hours. During this 24 hours I worked out - see if you can tell when I worked out from the data!
+
+The Consumer includes a function that **should** log periods of "elevated" heart rate, to detect stressful things like my workout. 
+
+### Running the Code
+
+1. IF KAFKA ISN'T ALREADY RUNNING: In a terminal, start kafka:
+```bash
+chmod +x scripts/prepare_kafka.sh
+scripts/prepare_kafka.sh
+cd ~/kafka
+bin/kafka-server-start.sh config/kraft/server.properties
+```
+2. In a 2nd terminal, start the producer
+```bash
+.venv\Scripts\activate
+py -m producers.csv_producers_gillespie
+```
+3. In a 3rd terminal, start the consumer
+```bash
+.venv\Scripts\activate
+py -m consumers.csv_consumer_gillespie
+```
+
+The contents of the original README.md are included below for reference.
+
+# Original README - everything below this header
 
 Streaming data does not have to be simple text.
 Many of us are familiar with streaming video content and audio (e.g. music) files.
